@@ -64,6 +64,4 @@ reportSchema.index({ timestamp: -1 });
 reportSchema.index({ userId: 1 });
 reportSchema.index({ state: 1, location: 1 });
 
-const createHybridModel = require('../utils/createHybridModel');
-
-module.exports = createHybridModel('Report', reportSchema);
+module.exports = mongoose.model('Report', reportSchema);

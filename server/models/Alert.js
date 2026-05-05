@@ -84,6 +84,4 @@ alertSchema.index({ location: 1, isActive: 1 });
 alertSchema.index({ level: 1 });
 alertSchema.index({ createdAt: -1 });
 
-const createHybridModel = require('../utils/createHybridModel');
-
-module.exports = createHybridModel('Alert', alertSchema);
+module.exports = mongoose.model('Alert', alertSchema);

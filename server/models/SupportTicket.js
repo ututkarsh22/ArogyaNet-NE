@@ -39,6 +39,4 @@ const supportTicketSchema = new mongoose.Schema({
     }]
 });
 
-const createHybridModel = require('../utils/createHybridModel');
-
-module.exports = createHybridModel('SupportTicket', supportTicketSchema);
+module.exports = mongoose.model('SupportTicket', supportTicketSchema);

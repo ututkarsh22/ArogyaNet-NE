@@ -28,6 +28,4 @@ const contactGroupSchema = new mongoose.Schema({
     }
 });
 
-const createHybridModel = require('../utils/createHybridModel');
-
-module.exports = createHybridModel('ContactGroup', contactGroupSchema);
+module.exports = mongoose.model('ContactGroup', contactGroupSchema);

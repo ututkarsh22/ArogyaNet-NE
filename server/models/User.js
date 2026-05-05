@@ -46,6 +46,4 @@ const userSchema = new mongoose.Schema({
 userSchema.index({ email: 1 }, { unique: true });    // ascending index on email to  make faster performance for email lookups
 userSchema.index({ role: 1 });
 
-const createHybridModel = require('../utils/createHybridModel');
-
-module.exports = createHybridModel('User', userSchema);
+module.exports = mongoose.model('User', userSchema);

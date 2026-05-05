@@ -8,6 +8,7 @@ import Dashboard from './components/Dashboard';
 import ReportForm from './components/ReportForm';
 import Alerts from './components/Alerts';
 import Resources from './components/Resources';
+import Help from './components/Help';
 import Login from './components/Login';
 import Signup from './components/Signup';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -26,8 +27,22 @@ function App() {
             <Navbar />
             <main className="main-content">
               <Routes>
-                <Route path="/" element={<Dashboard />} />
-                <Route path="/village-reports" element={<VillageReports />} />
+                <Route
+                  path="/"
+                  element={
+                    <ProtectedRoute>
+                      <Dashboard />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="/village-reports"
+                  element={
+                    <ProtectedRoute>
+                      <VillageReports />
+                    </ProtectedRoute>
+                  }
+                />
                 <Route path="/login" element={<Login />} />
                 <Route path="/signup" element={<Signup />} />
                 <Route
@@ -47,6 +62,7 @@ function App() {
                   }
                 />
                 <Route path="/resources" element={<Resources />} />
+                <Route path="/help" element={<Help />} />
                 <Route path="/users" element={
                   <ProtectedRoute allowedRoles={['admin', 'national_admin']}>
                     <Users />

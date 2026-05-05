@@ -2,7 +2,7 @@ import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
-const ProtectedRoute = ({ children, requiredRole }) => {
+const ProtectedRoute = ({ children, allowedRoles = [] }) => {
     const { isAuthenticated, hasRole, loading } = useAuth();
 
     if (loading) {
@@ -17,7 +17,8 @@ const ProtectedRoute = ({ children, requiredRole }) => {
         return <Navigate to="/login" replace />;
     }
 
-    if (requiredRole && !hasRole(requiredRole)) {
+    const roles = Array.isArray(allowedRoles) ? allowedRoles : [allowedRoles];
+    if (roles.length > 0 && !hasRole(...roles)) {
         return (
             <div style={{
                 minHeight: '50vh',
@@ -30,7 +31,7 @@ const ProtectedRoute = ({ children, requiredRole }) => {
                 <div className="glass-panel card" style={{ textAlign: 'center', maxWidth: '500px' }}>
                     <h2 style={{ color: '#ef4444', marginBottom: '1rem' }}>Access Denied</h2>
                     <p style={{ color: 'var(--text-muted)' }}>
-                        You don't have permission to access this page. This area is restricted to health workers and administrators.
+                        You don't have permission to access this page.
                     </p>
                 </div>
             </div>
